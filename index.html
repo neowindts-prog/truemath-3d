@@ -57,7 +57,7 @@ h1,h2,h3{margin:0;line-height:1.2}
 #floors button:focus-visible,#back:focus-visible,.fab a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 #back{position:absolute;left:28px;top:84px;z-index:6;display:none;background:var(--ink);color:#fff}
 #hint{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);background:rgba(22,24,29,.75);color:#fff;font-size:14px;padding:8px 16px;border-radius:999px;pointer-events:none;transition:opacity .4s}
-@media(max-width:700px){#stage{height:78vh;min-height:520px}#side{padding:84px 6px 20px}#side .k{display:none}#side .down{font-size:12px}#hint{display:none}#intro{top:84px;left:20px;right:20px}#floors{left:16px;right:16px;bottom:18px}}
+@media(max-width:700px){#stage{flex-basis:84%;width:84%;height:78vh;min-height:520px}#side{padding:84px 4px 20px}#side .k{display:none}#side .down{font-size:12px}#hint{display:none}#intro{top:84px;left:20px;right:20px}#floors{left:16px;right:16px;bottom:18px}}
 #loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:#16181D;color:#fff;z-index:8;transition:opacity .6s}
 #loading .bar{width:220px;height:4px;background:#333;border-radius:4px;overflow:hidden}
 #loading .bar i{display:block;height:100%;width:10%;background:var(--red);transition:width .3s}
@@ -96,7 +96,7 @@ h1,h2,h3{margin:0;line-height:1.2}
 .fab a.main{background:var(--red);width:72px;height:72px;font-size:12.5px;animation:bob 2.6s ease-in-out infinite}
 .fab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
 @keyframes bob{50%{transform:translateY(-5px)}}
-@media(max-width:700px){.fab{top:auto;bottom:14px;transform:none;flex-direction:row;right:12px}.fab a{width:56px;height:56px}.fab a.main{width:64px;height:64px}}
+@media(max-width:700px){.fab{right:4px;gap:8px}.fab a{width:52px;height:52px;font-size:10.5px}.fab a.main{width:56px;height:56px;font-size:11px}.fab svg{width:19px;height:19px}}
 
 /* modal */
 #res{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(10,10,14,.6);padding:20px}
