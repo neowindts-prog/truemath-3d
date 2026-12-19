@@ -300,7 +300,7 @@ SNS.forEach(([k, name, url, icon], i) => {
     text(c, name, w / 2, 420, 54, '#16181D', BH); text(c, '눌러서 바로가기 ↗', w / 2, 505, 34, '#D7263D', NS);
   });
   // 서 있는 입간판: 정문 오른쪽 ~ 주차장 오른쪽
-  const g = new THREE.Group(); g.position.set(10.6 + i * 3.4, 0, FRONT + 2.3); g.rotation.y = -.12; g.scale.setScalar(.8); OUT.add(g);
+  const g = new THREE.Group(); g.position.set(10.6 + i * 2.66, 0, FRONT + 2.3); g.rotation.y = -.12; g.scale.setScalar(.8); OUT.add(g);
   const face = new THREE.MeshBasicMaterial({ map: t, toneMapped: false });
   const edge = M('#2A2D33', { roughness: .5 });
   const sign = box(2.4, 2.8, .22, [edge, edge, edge, edge, face, edge], 0, 2.1, 0, g);
