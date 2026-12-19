@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://www.truemath.kr/">
+<meta property="og:title" content="트루매쓰 수학학원 | 수성구 초·중·고 구멍없이 꼼꼼한 수학학원">
+<meta property="og:url" content="https://www.truemath.kr/">
+<meta property="og:image" content="https://www.truemath.kr/img/front.jpg">
+<link rel="icon" href="img/logo.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>트루매쓰 수학학원 | 수성구 초·중·고 구멍없이 꼼꼼한 수학학원</title>
+<meta name="description" content="대구 수성구 범어동 트루매쓰 수학학원. 오답노트를 끝까지 검사하는 구멍없이 꼼꼼한 초·중·고 수학 전문학원. 동일학년·수준별 반편성, 수요일 담임 클리닉, 고등 내신과 수능까지 책임지는 우리 아이의 수학담임.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--red:#D7263D;--ink:#16181D;--paper:#FAF8F4;--sand:#EFEAE1;--yel:#FFC83D;--mut:#5B6068;--line:#E2DCD1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.2}
+.disp{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;letter-spacing:-.5px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* top bar */
+#bar{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;gap:18px;padding:10px 22px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);color:var(--ink);box-shadow:0 2px 14px rgba(0,0,0,.08)}
+#bar .logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:22px}
+#bar .logo img{height:38px;width:auto;display:block}
+#bar nav{display:flex;flex-wrap:wrap;gap:2px;margin-left:auto}
+#bar nav a{text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px;color:#2A2D33}
+#bar nav a:hover{background:rgba(0,0,0,.06);color:var(--red)}
+@media(max-width:860px){#bar nav{display:none}}
+
+/* 3D stage */
+#hero{display:flex;align-items:stretch}
+#stage{position:relative;flex:0 0 80%;width:80%;height:100vh;min-height:620px;background:#cfe3f3;overflow:hidden}
+#side{flex:1;min-width:0;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:96px 96px 30px 16px;gap:18px}
+#side .k{font-size:13px;color:var(--yel);font-weight:700}
+#side h2{font-size:clamp(16px,1.35vw,21px);line-height:1.35;margin:6px 0 12px;white-space:nowrap}
+#side nav{display:flex;flex-direction:column;gap:6px}
+#side nav a{color:#E9E6E0;text-decoration:none;font-size:15px;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.06)}
+#side nav a:hover{background:rgba(255,255,255,.14);color:#fff}
+#side .down{display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:700;font-size:14px;text-align:center}
+#side .down i{font-style:normal;font-size:26px;animation:bob 1.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+@media(max-width:1100px){#side h2,#side nav{display:none}}
+#c3d{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+#c3d.hot{cursor:pointer}
+#intro{position:absolute;left:28px;top:92px;max-width:520px;color:#fff;pointer-events:none;text-shadow:0 2px 18px rgba(0,0,0,.35);transition:opacity .5s}
+#intro p{margin:0 0 6px;font-weight:700;color:var(--yel);font-size:15px}
+#intro h1{font-size:clamp(34px,5vw,56px);line-height:1.08}
+#intro .sub{margin-top:12px;font-size:17px;color:#F3F1EC}
+#floors{position:absolute;left:28px;bottom:30px;display:flex;flex-wrap:wrap;gap:8px;z-index:5}
+#floors button,#back{font:700 15px "Noto Sans KR",sans-serif;border:0;border-radius:999px;padding:12px 18px;min-height:44px;cursor:pointer;background:rgba(255,255,255,.92);color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.15)}
+#floors button:hover{background:#fff}
+#floors button.res{background:var(--red);color:#fff}
+#floors button:focus-visible,#back:focus-visible,.fab a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+#back{position:absolute;left:28px;top:84px;z-index:6;display:none;background:var(--ink);color:#fff}
+#hint{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);background:rgba(22,24,29,.75);color:#fff;font-size:14px;padding:8px 16px;border-radius:999px;pointer-events:none;transition:opacity .4s}
+@media(max-width:700px){#stage{height:78vh;min-height:520px}#side{padding:84px 6px 20px}#side .k{display:none}#side .down{font-size:12px}#hint{display:none}#intro{top:84px;left:20px;right:20px}#floors{left:16px;right:16px;bottom:18px}}
+#loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:#16181D;color:#fff;z-index:8;transition:opacity .6s}
+#loading .bar{width:220px;height:4px;background:#333;border-radius:4px;overflow:hidden}
+#loading .bar i{display:block;height:100%;width:10%;background:var(--red);transition:width .3s}
+#fade{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .35s;z-index:4}
+
+/* labels in 3D */
+#labels{position:absolute;inset:0;pointer-events:none;z-index:3}
+.tag{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;border:0;cursor:pointer;font:700 14px "Noto Sans KR",sans-serif;background:#fff;color:var(--ink);padding:9px 14px 9px 12px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.22);display:flex;align-items:center;gap:8px;white-space:nowrap;min-height:40px}
+.tag i{width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(215,38,61,.6);animation:ping 1.8s infinite}
+.tag:hover{background:var(--yel)}
+.tag.fl{background:var(--ink);color:#fff}.tag.fl:hover{background:var(--red)}
+.tag.off{opacity:0;pointer-events:none}
+@keyframes ping{70%{box-shadow:0 0 0 12px rgba(215,38,61,0)}100%{box-shadow:0 0 0 0 rgba(215,38,61,0)}}
+
+/* side sheet */
+#sheet{position:absolute;top:76px;right:96px;bottom:20px;width:min(440px,calc(100% - 120px));background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.25);z-index:7;overflow:auto;transform:translateX(120%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+#sheet.on{transform:none}
+#sheet .ph2{display:grid;grid-template-columns:1fr 1fr;gap:3px;border-radius:20px 20px 0 0;overflow:hidden}#sheet .ph2 img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+#sheet .ph{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border-radius:20px 20px 0 0;background:var(--sand)}
+#sheet .bd{padding:24px 26px 28px}
+#sheet .k{font-size:13px;font-weight:700;color:var(--red)}
+#sheet h3{font-size:26px;margin:4px 0 10px}
+#sheet p{margin:0 0 12px;color:#3D4249}
+#sheet ol{margin:6px 0 0;padding:0;list-style:none;counter-reset:s}
+#sheet li{counter-increment:s;position:relative;padding:10px 0 10px 44px;border-top:1px solid var(--line)}
+#sheet li:before{content:counter(s);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--yel);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:14px}
+#sheet li b{display:block}
+#sheet .x{position:sticky;top:12px;float:right;margin:12px 12px 0 0;width:44px;height:44px;border-radius:50%;border:0;background:rgba(22,24,29,.75);color:#fff;font-size:20px;cursor:pointer;z-index:2}
+#sheet .cta{display:inline-block;margin-top:16px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:12px}
+@media(max-width:700px){#sheet{top:auto;right:10px;left:10px;width:auto;height:66%;transform:translateY(110%)}}
+
+/* floating buttons */
+.fab{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:10px}
+.fab a{width:64px;height:64px;border-radius:50%;background:var(--ink);color:#fff;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;gap:2px;box-shadow:0 10px 24px rgba(0,0,0,.25);transition:transform .2s}
+.fab a:hover{transform:scale(1.07)}
+.fab a.main{background:var(--red);width:72px;height:72px;font-size:12.5px;animation:bob 2.6s ease-in-out infinite}
+.fab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@media(max-width:700px){.fab{top:auto;bottom:14px;transform:none;flex-direction:row;right:12px}.fab a{width:56px;height:56px}.fab a.main{width:64px;height:64px}}
+
+/* modal */
+#res{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(10,10,14,.6);padding:20px}
+#res.on{display:flex}
+#res .box{position:relative;width:min(860px,100%);max-height:88vh;overflow:auto;background:#5B1022;color:#fff;border-radius:24px;padding:34px 30px 30px;animation:pop .55s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.6) rotate(-4deg);opacity:0}}
+#res h2{text-align:center;font-size:clamp(28px,4vw,42px);color:#FFD66B}
+#res .lead{text-align:center;color:#F4DDE2;margin:6px 0 18px}
+#res .yrs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:18px}
+#res .yrs button,.yrs2 button{font:700 15px "Noto Sans KR";border:1.5px solid #E9B9C3;background:transparent;color:#fff;border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+#res .yrs button.on{background:#FFD66B;border-color:#FFD66B;color:#5B1022}
+#res .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+#res .it{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 16px;animation:rise .5s both}
+#res .it b{display:block;font-size:17px;color:#fff}
+#res .it span{font-size:14px;color:#F0D3D9}
+#res .it.star{background:#FFD66B;color:#5B1022}#res .it.star b,#res .it.star span{color:#5B1022}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+#res .x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:20px;cursor:pointer}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:51}
+
+/* sections */
+section{padding:96px 0}
+.k{font-size:15px;font-weight:700;color:var(--red);margin:0 0 6px}
+.h2{font-size:clamp(30px,4vw,44px);margin-bottom:14px}
+.lede{max-width:720px;color:var(--mut);font-size:18px;margin:0}
+.dark{background:var(--ink);color:#fff}.dark .lede{color:#C9CCD2}
+.sand{background:var(--sand)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:40px;padding:0;list-style:none}
+.steps li{background:#fff;border-radius:18px;padding:22px 20px;border:1px solid var(--line)}
+.dark .steps li{background:#22252C;border-color:#2F333B}
+.steps .n{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+.steps h3{font-size:18px;margin:14px 0 6px}
+.steps p{margin:0;font-size:15px;color:var(--mut)}.dark .steps p{color:#B9BDC5}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;margin-top:40px}
+.card{background:#fff;border-radius:22px;overflow:hidden;border:1px solid var(--line)}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.card .bd{padding:24px 26px}
+.card ul{margin:10px 0 0;padding-left:20px;color:var(--mut)}
+.card li{margin:4px 0}
+.yrs2{display:flex;flex-wrap:wrap;gap:6px;margin:26px 0 20px}
+.yrs2 button{border-color:#C9C2B5;color:var(--ink)}
+.yrs2 button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+#resList{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+#resList div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+#resList b{display:block}#resList span{font-size:14px;color:var(--mut)}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 22px;margin-bottom:10px}
+.faq summary{cursor:pointer;padding:18px 0;font-weight:700;font-size:17px}
+.faq details p{margin:0 0 18px;color:var(--mut)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.links a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:12px;background:#fff;border:1px solid var(--line);min-height:44px}
+.links a.red{background:var(--red);color:#fff;border-color:var(--red)}
+.fee{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:24px}
+.fee div{display:flex;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14.5px}
+.fee b{white-space:nowrap}
+.fee h3{grid-column:1/-1;font-size:18px;margin:16px 0 2px}
+.small{font-size:14px;color:var(--mut)}
+footer{background:#0E0F12;color:#A3A7AF;padding:40px 0;font-size:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":["EducationalOrganization","LocalBusiness"],"name":"트루매쓰 수학학원","alternateName":["트루매쓰","TRUE MATH"],"description":"대구 수성구 범어동의 초·중·고 수학 전문학원. \"구멍없이 꼼꼼한 수학학원\" — 오답노트를 선생님이 직접 끝까지 검사하고, 동일학년·같은 수준·같은 진도로 반을 편성하며, 매주 수요일은 전 선생님이 클리닉만 합니다. 고등부는 \"우리 아이의 수학담임\"으로 내신과 수능을 함께 책임집니다.","url":"https://www.truemath.kr","telephone":"+82-53-752-0003","address":{"@type":"PostalAddress","streetAddress":"범어로18길 47, 2~4층","addressLocality":"수성구","addressRegion":"대구광역시","addressCountry":"KR"},"areaServed":["대구 수성구","범어동"],"sameAs":["https://blog.naver.com/truemathplus","https://band.us/@truemath","https://www.instagram.com/_truemath_/"],"knowsAbout":["초등 수학","중등 수학","고등 수학","수능 수학","내신 수학","오답노트","논술"],"foundingDate":"2013"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"트루매쓰 수학학원은 어디에 있나요?","acceptedAnswer":{"@type":"Answer","text":"대구 수성구 범어로18길 47, 2~4층입니다. 2호선 수성구청역 3번 출구에서 도보 약 6분, 경신고등학교 앞 버스정류장에서 도보 약 3분 거리입니다."}},{"@type":"Question","name":"몇 학년까지 수업하나요?","acceptedAnswer":{"@type":"Answer","text":"초등 4학년부터 중3까지 초·중등부, 고1~고3과 N수생까지 고등부를 운영하는 초·중·고 수학 전문학원입니다."}},{"@type":"Question","name":"오답노트는 어떻게 관리하나요?","acceptedAnswer":{"@type":"Answer","text":"초·중등은 학생이 직접 채점하고 해설지는 학원이 보관합니다. 오답은 서술형으로 다시 풀어 오고 선생님이 직접 확인하며 알 때까지 반복합니다. 고등부는 수업 전 질문 확인, 숙제 검사, 카카오톡 풀이 영상까지 활용해 오답을 반드시 해결합니다."}},{"@type":"Question","name":"반은 어떻게 편성하나요?","acceptedAnswer":{"@type":"Answer","text":"동일학년, 같은 수준, 같은 진도 세 가지가 맞도록 편성합니다. 여러 학년을 한 반에 섞지 않습니다."}},{"@type":"Question","name":"수요일 클리닉은 무엇인가요?","acceptedAnswer":{"@type":"Answer","text":"매주 수요일은 초·중·고 모든 선생님이 진도 없이 학생 클리닉만 합니다. 테스트와 오답노트에서 걸린 문제, 질문, 약점 보완을 담임 선생님이 일대일로 직접 해결합니다. (초등 1교시 학생은 제외)"}},{"@type":"Question","name":"고등 내신 대비는 언제부터 하나요?","acceptedAnswer":{"@type":"Answer","text":"시험 5~6주 전부터 학교별 내신대비로 전환해 교과서, 부교재, 프린트, 학교별 기출까지 단계적으로 준비합니다."}},{"@type":"Question","name":"교습비는 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"과정과 수업 시간에 따라 다르며, 이 페이지의 교습비 게시표에 4주 기준 금액을 모두 공개하고 있습니다."}},{"@type":"Question","name":"입학은 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"온라인 입학상담 신청서를 먼저 작성해 주시면 연락드려 입학테스트를 잡고, 결과 상담 후 반을 배정합니다."}}]}]</script>
+</head>
+<body id="top">
+
+<header id="bar">
+<a class="logo" id="homeLogo" href="#top" aria-label="트루매쓰 홈으로"><img src="img/logo.png" alt="TRUE MATH 트루매쓰"></a>
+<nav aria-label="주 메뉴">
+<a href="#about">학원소개</a><a href="#wrong">오답노트</a><a href="#classes">초·중등 / 고등</a><a href="#results">입시 실적</a><a href="#news">학원 소식</a><a href="#fee">교습비</a><a href="#map">오시는 길</a>
+</nav>
+</header>
+
+<div class="fab" aria-label="빠른 상담">
+<a class="main" href="https://url.kr/9zy3de" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>입학상담</a>
+<a href="tel:053-752-0003" title="053-752-0003"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z"/></svg>전화</a>
+<a href="https://naver.me/5T4tMxPU" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>약도</a>
+</div>
+
+<div id="hero">
+<div id="stage">
+<canvas id="c3d" aria-label="트루매쓰 학원 건물 3D. 층을 누르면 안으로 들어갑니다."></canvas>
+<div id="labels"></div>
+<div id="fade"></div>
+<div id="intro">
+<p>대구 수성구 범어동 · 초·중·고 수학 전문</p>
+<h1 class="disp">구멍없이 꼼꼼한<br>수학학원, 트루매쓰</h1>
+<div class="sub">건물을 돌려 보고, 층을 눌러 안으로 들어가 보세요.</div>
+</div>
+<button id="back" type="button">← 건물 밖으로</button>
+<div id="floors" role="group" aria-label="층별 바로가기">
+<button type="button" data-go="2">2층 안내·상담</button>
+<button type="button" data-go="3">3층 초·중등관</button>
+<button type="button" data-go="4">4층 고등관</button>
+<button type="button" class="res" data-go="res">입시 실적 보기</button>
+</div>
+<div id="hint">드래그 회전 · 휠/두 손가락 확대 · 우클릭/두 손가락 이동</div>
+<aside id="sheet" aria-live="polite"></aside>
+<div id="loading"><div class="disp" style="font-size:26px">트루매쓰</div><div class="bar"><i id="lp"></i></div><div id="lt" style="font-size:13px;color:#aaa">건물을 짓는 중…</div></div>
+</div>
+<aside id="side" aria-label="아래 안내 바로가기">
+<div><div class="k">TRUE MATH</div><h2 class="disp">구멍없이 꼼꼼한<br>수학학원</h2>
+<nav><a href="#about">학원소개</a><a href="#wrong">오답노트</a><a href="#classes">초·중등 / 고등</a><a href="#results">입시 실적</a><a href="#fee">교습비</a><a href="#map">오시는 길</a></nav></div>
+</aside>
+</div>
+
+<div id="res" role="dialog" aria-modal="true" aria-labelledby="resT">
+<div class="box">
+<button class="x" type="button" aria-label="닫기">✕</button>
+<h2 id="resT" class="disp">트루매쓰 입시 실적</h2>
+<div class="lead">선배들이 증명한 학원 · 2020~2027학년도</div>
+<div class="yrs" role="group" aria-label="학년도"></div>
+<div class="grid"></div>
+</div>
+</div>
+<canvas id="confetti"></canvas>
+
+<main>
+<section id="about">
+<div class="wrap">
+<p class="k">학원의 이익보다 학생의 실력이 먼저</p>
+<h2 class="h2 disp">수성구에는 이런 학원이 적어도 하나 있습니다</h2>
+<p class="lede">트루매쓰는 초·중·고 수학 교과와 심화를 가르치는 대구 수성구 범어동의 수학 전문학원입니다. 여러 학년을 한 반에 섞지 않고, 오답노트를 끝까지 검사하며, 매주 수요일은 모든 선생님이 진도 대신 학생 클리닉만 합니다.</p>
+<div class="two">
+<div class="card"><img src="img/front.jpg" alt="트루매쓰 학원 건물 야경" loading="lazy"><div class="bd"><h3>범어로18길 47, 2~4층</h3><p class="small">2층 상담실·안내, 3층 초·중등관, 4층 고등관과 자습실</p></div></div>
+<div class="card"><img src="img/consult.jpg" alt="트루매쓰 2층 상담실" loading="lazy"><div class="bd"><h3>상담부터 학생 관리까지</h3><p class="small">입학테스트 결과로 상담하고, 출결과 시험 결과는 학부모님께 문자로 바로 알려드립니다.</p></div></div>
+</div>
+</div>
+</section>
+
+<section id="wrong" class="dark">
+<div class="wrap">
+<p class="k" style="color:#FF6B7D">트루매쓰의 트레이드마크</p>
+<h2 class="h2 disp">오답노트, 이것만큼은<br>대한민국 최고라고 자부합니다</h2>
+<p class="lede">"잘 해 와"라고 말로만 하지 않습니다. 틀린 문제는 학생이 알 때까지, 선생님이 직접 확인합니다.</p>
+<h3 style="margin-top:44px;font-size:20px">초·중등 오답노트 5단계</h3>
+<ol class="steps" style="margin-top:16px">
+<li><div class="n">1</div><h3>학생이 직접 채점</h3><p>어머님이 채점하지 않습니다. 직접 채점해야 무엇을 모르는지 압니다.</p></li>
+<li><div class="n">2</div><h3>답지는 학원이 보관</h3><p>해설지를 베낄 수 없으니 스스로 푸는 힘이 생깁니다.</p></li>
+<li><div class="n">3</div><h3>서술형으로 다시</h3><p>오답은 풀이 과정까지 서술형으로 다시 풀어 옵니다.</p></li>
+<li><div class="n">4</div><h3>선생님이 직접 확인</h3><p>오답노트를 선생님이 한 장씩 꼼꼼히 검사합니다.</p></li>
+<li><div class="n">5</div><h3>알 때까지 반복</h3><p>해결될 때까지 계속 체크하고, 수요일 클리닉에서 마무리합니다.</p></li>
+</ol>
+<h3 style="margin-top:44px;font-size:20px">꼼꼼한 트루매쓰, 고등부의 오답시스템</h3>
+<ol class="steps" style="margin-top:16px">
+<li><div class="n">1</div><h3>수업 전 질문 확인</h3><p>과제를 하며 모르는 문제를 정리해 수업 전에 보내면, 선생님이 미리 준비합니다.</p></li>
+<li><div class="n">2</div><h3>숙제 검사·학습 점검</h3><p>수업 시작과 함께 숙제 이행과 학습 태도를 점검합니다.</p></li>
+<li><div class="n">3</div><h3>오답은 반드시 해결</h3><p>수업 시간, 클리닉, 카카오톡 개별 풀이 영상으로 틀린 문제를 반드시 정리합니다.</p></li>
+<li><div class="n">4</div><h3>개별 약점 관리</h3><p>약점 부분은 개별 과제와 추가 관리로 구멍이 생기지 않게 합니다.</p></li>
+</ol>
+</div>
+</section>
+
+<section id="classes">
+<div class="wrap">
+<p class="k">수성구 초등·중등·고등 수학</p>
+<h2 class="h2 disp">학년도, 진도도, 수준도 같은 반에서</h2>
+<div class="two">
+<div class="card"><img src="img/class_a.jpg" alt="트루매쓰 강의실에서 테스트 보는 학생들" loading="lazy"><div class="bd">
+<p class="k">초·중등부 · 초4~중3</p><h3>꼼꼼한 교과 + 심화</h3>
+<ul><li>동일학년·수준별·같은 진도가 모두 맞아야 입반</li><li>오답노트와 별개로 일일·월말·누적(연 4회)·승급 테스트로 쌓아 가는 실력 점검</li><li>매주 수요일은 진도 없이, 담임이 직접 하는 일대일 클리닉</li><li>시험대비 4주: 수성구 기출 유형서 300제, 학교별 기출, 심화</li><li>주말 심화 특강: 유형별 풀이부터 실력정석, 고난도까지</li></ul>
+</div></div>
+<div class="card"><img src="img/hs_class.jpg" alt="트루매쓰 고등부 칠판 수업" loading="lazy"><div class="bd">
+<p class="k">고등부 · 고1~고3 · N수</p><h3>우리 아이의 수학담임, 트루매쓰</h3>
+<ul><li>수능과 내신을 한 학원에서, 수능 날까지 책임지는 수학담임</li><li>학교별이 아니라 학생별 관리</li><li>시험 5~6주 전부터 학교별 내신대비 모드</li><li>고3 1학기 미적분Ⅱ·기하 학교 내신까지</li><li>수요일 클리닉, 4층 자습실(Study &amp; Test)</li></ul>
+</div></div>
+</div>
+</div>
+</section>
+
+<section id="results" class="sand">
+<div class="wrap">
+<p class="k">입시 실적</p>
+<h2 class="h2 disp">선배들이 증명한 학원</h2>
+<div class="yrs2" role="group" aria-label="학년도 선택"></div>
+<div id="resList"><div><b>서울대 · 고려대 합격</b><span>남산고 우O원</span></div><div><b>서울대 · KAIST 합격</b><span>대구고 이O혁</span></div><div><b>경북대 모바일공학과 (논술전형)</b><span>경신고 김O욱</span></div></div><!--/resList--><div><b>서울대 · KAIST 합격</b><span>대구고 이O혁</span></div><div><b>경북대 모바일공학과 (논술전형)</b><span>경신고 김O욱</span></div></div><!--/resList--><div><b>서울대 · KAIST 합격</b><span>대구고 이O혁</span></div><div><b>경북대 모바일공학과 (논술전형)</b><span>경신고 김O욱</span></div></div><!--/resList--><div><b>서울대 · KAIST 합격</b><span>대구고 이O혁</span></div><div><b>경북대 모바일공학과 (논술전형)</b><span>경신고 김O욱</span></div></div><!--/resList-->
+</div>
+</section>
+
+<section id="news">
+<div class="wrap">
+<p class="k">학원 소식 · 트루매쓰 칼럼</p>
+<h2 class="h2 disp">원장이 직접 쓰는 입시·수학 이야기</h2>
+<p class="lede">매주 새 글이 올라오고, 같은 글이 네이버 블로그에도 함께 올라갑니다.</p>
+<div class="two" id="newsList"></div>
+<p class="small" style="margin-top:14px">아래 제목은 예시이며, 칼럼 게시판이 열리면 실제 글로 바뀝니다.</p>
+</div>
+</section>
+
+<section class="sand faq" id="faq">
+<div class="wrap">
+<p class="k">자주 묻는 질문</p>
+<h2 class="h2 disp">학부모님이 가장 많이 물으시는 것</h2>
+<div id="faqList" style="margin-top:28px"><details><summary>트루매쓰 수학학원은 어디에 있나요?</summary><p>대구 수성구 범어로18길 47, 2~4층입니다. 2호선 수성구청역 3번 출구에서 도보 약 6분, 경신고등학교 앞 버스정류장에서 도보 약 3분 거리입니다.</p></details><details><summary>몇 학년까지 수업하나요?</summary><p>초등 4학년부터 중3까지 초·중등부, 고1~고3과 N수생까지 고등부를 운영하는 초·중·고 수학 전문학원입니다.</p></details><details><summary>오답노트는 어떻게 관리하나요?</summary><p>초·중등은 학생이 직접 채점하고 해설지는 학원이 보관합니다. 오답은 서술형으로 다시 풀어 오고 선생님이 직접 확인하며 알 때까지 반복합니다. 고등부는 수업 전 질문 확인, 숙제 검사, 카카오톡 풀이 영상까지 활용해 오답을 반드시 해결합니다.</p></details><details><summary>반은 어떻게 편성하나요?</summary><p>동일학년, 같은 수준, 같은 진도 세 가지가 맞도록 편성합니다. 여러 학년을 한 반에 섞지 않습니다.</p></details><details><summary>수요일 클리닉은 무엇인가요?</summary><p>매주 수요일은 초·중·고 모든 선생님이 진도 없이 학생 클리닉만 합니다. 테스트와 오답노트에서 걸린 문제, 질문, 약점 보완을 담임 선생님이 일대일로 직접 해결합니다. (초등 1교시 학생은 제외)</p></details><details><summary>고등 내신 대비는 언제부터 하나요?</summary><p>시험 5~6주 전부터 학교별 내신대비로 전환해 교과서, 부교재, 프린트, 학교별 기출까지 단계적으로 준비합니다.</p></details><details><summary>교습비는 얼마인가요?</summary><p>과정과 수업 시간에 따라 다르며, 이 페이지의 교습비 게시표에 4주 기준 금액을 모두 공개하고 있습니다.</p></details><details><summary>입학은 어떻게 하나요?</summary><p>온라인 입학상담 신청서를 먼저 작성해 주시면 연락드려 입학테스트를 잡고, 결과 상담 후 반을 배정합니다.</p></details></div><!--/faqList-->
+</div>
+</section>
+
+<section id="map">
+<div class="wrap">
+<p class="k">오시는 길</p>
+<h2 class="h2 disp">대구 수성구 범어로18길 47, 2~4층</h2>
+<p class="lede">2호선 수성구청역 3번 출구에서 도보 약 350m(약 6분), 경신고등학교 앞·건너 버스정류장에서 도보 약 100m(약 3분)입니다. 전화 053-752-0003 · 팩스 053-753-7541</p>
+<div class="links">
+<a class="red" href="https://url.kr/9zy3de" target="_blank" rel="noopener">입학상담 신청서 작성</a>
+<a href="https://naver.me/5T4tMxPU" target="_blank" rel="noopener">네이버 지도</a>
+<a href="https://blog.naver.com/truemathplus" target="_blank" rel="noopener">네이버 블로그</a>
+<a href="https://band.us/@truemath" target="_blank" rel="noopener">밴드</a>
+<a href="https://www.instagram.com/_truemath_" target="_blank" rel="noopener">인스타그램</a>
+</div>
+</div>
+</section>
+
+<section id="fee" class="sand">
+<div class="wrap">
+<p class="k">교습비 (4주 기준)</p>
+<h2 class="h2 disp">교습비 게시</h2>
+<p class="lede">동부교육지원청 등록 제4817호 트루매쓰학원 · 교습과정: 학교교과교습학원(초등·중등·고등)</p>
+<div class="fee" id="feeList"><h3>초등</h3><div><span>초등 주2회 2235분</span><b>400,000원</b></div><div><span>초등 주2회 2347분</span><b>420,000원</b></div><div><span>초등 주2회 2514분</span><b>450,000원</b></div><div><span>초등 주2회 2640분</span><b>472,500원</b></div><h3>중등</h3><div><span>중등 주3회 1914분</span><b>400,000원</b></div><div><span>중등 주3회 2010분</span><b>420,000원</b></div><div><span>중등 주3회 2154분</span><b>450,000원</b></div><div><span>중등 주3회 2297분</span><b>480,000원</b></div><div><span>중등 주3회 2423분</span><b>506,250원</b></div><div><span>중등 주3회 2584분</span><b>540,000원</b></div><h3>고등</h3><div><span>고등 주1회 1134분</span><b>280,000원</b></div><div><span>고등 주2회 1215분</span><b>300,000원</b></div><div><span>고등 주2회 1296분</span><b>320,000원</b></div><div><span>고등 주2회 1418분</span><b>350,000원</b></div><div><span>고등 주2회 1458분</span><b>360,000원</b></div><div><span>고등 주2회 1539분</span><b>380,000원</b></div><div><span>고등 주2회 1620분</span><b>400,000원</b></div><div><span>고등 주2회 1701분</span><b>420,000원</b></div><div><span>고등 주2회 1822분</span><b>450,000원</b></div><div><span>고등 주2회 1863분</span><b>460,000원</b></div><div><span>고등 주2회 1924분</span><b>475,000원</b></div><div><span>고등 주2회 1944분</span><b>480,000원</b></div><div><span>고등 주2회 2025분</span><b>500,000원</b></div><div><span>고등 주2회 2187분</span><b>540,000원</b></div><div><span>고등 주1회 2551분</span><b>630,000원</b></div><div><span>고등 주4회 3644분</span><b>900,000원</b></div><div><span>고등 주4회 4859분</span><b>1,200,000원</b></div><div><span>고등 주4회 6073분</span><b>1,500,000원</b></div><div><span>고등 주4회 8422분</span><b>2,080,000원</b></div></div><!--/feeList--><div><span>초등 주2회 2347분</span><b>420,000원</b></div><div><span>초등 주2회 2514분</span><b>450,000원</b></div><div><span>초등 주2회 2640분</span><b>472,500원</b></div><h3>중등</h3><div><span>중등 주3회 1914분</span><b>400,000원</b></div><div><span>중등 주3회 2010분</span><b>420,000원</b></div><div><span>중등 주3회 2154분</span><b>450,000원</b></div><div><span>중등 주3회 2297분</span><b>480,000원</b></div><div><span>중등 주3회 2423분</span><b>506,250원</b></div><div><span>중등 주3회 2584분</span><b>540,000원</b></div><h3>고등</h3><div><span>고등 주1회 1134분</span><b>280,000원</b></div><div><span>고등 주2회 1215분</span><b>300,000원</b></div><div><span>고등 주2회 1296분</span><b>320,000원</b></div><div><span>고등 주2회 1418분</span><b>350,000원</b></div><div><span>고등 주2회 1458분</span><b>360,000원</b></div><div><span>고등 주2회 1539분</span><b>380,000원</b></div><div><span>고등 주2회 1620분</span><b>400,000원</b></div><div><span>고등 주2회 1701분</span><b>420,000원</b></div><div><span>고등 주2회 1822분</span><b>450,000원</b></div><div><span>고등 주2회 1863분</span><b>460,000원</b></div><div><span>고등 주2회 1924분</span><b>475,000원</b></div><div><span>고등 주2회 1944분</span><b>480,000원</b></div><div><span>고등 주2회 2025분</span><b>500,000원</b></div><div><span>고등 주2회 2187분</span><b>540,000원</b></div><div><span>고등 주1회 2551분</span><b>630,000원</b></div><div><span>고등 주4회 3644분</span><b>900,000원</b></div><div><span>고등 주4회 4859분</span><b>1,200,000원</b></div><div><span>고등 주4회 6073분</span><b>1,500,000원</b></div><div><span>고등 주4회 8422분</span><b>2,080,000원</b></div></div><!--/feeList--><div><span>초등 주2회 2347분</span><b>420,000원</b></div><div><span>초등 주2회 2514분</span><b>450,000원</b></div><div><span>초등 주2회 2640분</span><b>472,500원</b></div><h3>중등</h3><div><span>중등 주3회 1914분</span><b>400,000원</b></div><div><span>중등 주3회 2010분</span><b>420,000원</b></div><div><span>중등 주3회 2154분</span><b>450,000원</b></div><div><span>중등 주3회 2297분</span><b>480,000원</b></div><div><span>중등 주3회 2423분</span><b>506,250원</b></div><div><span>중등 주3회 2584분</span><b>540,000원</b></div><h3>고등</h3><div><span>고등 주1회 1134분</span><b>280,000원</b></div><div><span>고등 주2회 1215분</span><b>300,000원</b></div><div><span>고등 주2회 1296분</span><b>320,000원</b></div><div><span>고등 주2회 1418분</span><b>350,000원</b></div><div><span>고등 주2회 1458분</span><b>360,000원</b></div><div><span>고등 주2회 1539분</span><b>380,000원</b></div><div><span>고등 주2회 1620분</span><b>400,000원</b></div><div><span>고등 주2회 1701분</span><b>420,000원</b></div><div><span>고등 주2회 1822분</span><b>450,000원</b></div><div><span>고등 주2회 1863분</span><b>460,000원</b></div><div><span>고등 주2회 1924분</span><b>475,000원</b></div><div><span>고등 주2회 1944분</span><b>480,000원</b></div><div><span>고등 주2회 2025분</span><b>500,000원</b></div><div><span>고등 주2회 2187분</span><b>540,000원</b></div><div><span>고등 주1회 2551분</span><b>630,000원</b></div><div><span>고등 주4회 3644분</span><b>900,000원</b></div><div><span>고등 주4회 4859분</span><b>1,200,000원</b></div><div><span>고등 주4회 6073분</span><b>1,500,000원</b></div><div><span>고등 주4회 8422분</span><b>2,080,000원</b></div></div><!--/feeList--><div><span>초등 주2회 2347분</span><b>420,000원</b></div><div><span>초등 주2회 2514분</span><b>450,000원</b></div><div><span>초등 주2회 2640분</span><b>472,500원</b></div><h3>중등</h3><div><span>중등 주3회 1914분</span><b>400,000원</b></div><div><span>중등 주3회 2010분</span><b>420,000원</b></div><div><span>중등 주3회 2154분</span><b>450,000원</b></div><div><span>중등 주3회 2297분</span><b>480,000원</b></div><div><span>중등 주3회 2423분</span><b>506,250원</b></div><div><span>중등 주3회 2584분</span><b>540,000원</b></div><h3>고등</h3><div><span>고등 주1회 1134분</span><b>280,000원</b></div><div><span>고등 주2회 1215분</span><b>300,000원</b></div><div><span>고등 주2회 1296분</span><b>320,000원</b></div><div><span>고등 주2회 1418분</span><b>350,000원</b></div><div><span>고등 주2회 1458분</span><b>360,000원</b></div><div><span>고등 주2회 1539분</span><b>380,000원</b></div><div><span>고등 주2회 1620분</span><b>400,000원</b></div><div><span>고등 주2회 1701분</span><b>420,000원</b></div><div><span>고등 주2회 1822분</span><b>450,000원</b></div><div><span>고등 주2회 1863분</span><b>460,000원</b></div><div><span>고등 주2회 1924분</span><b>475,000원</b></div><div><span>고등 주2회 1944분</span><b>480,000원</b></div><div><span>고등 주2회 2025분</span><b>500,000원</b></div><div><span>고등 주2회 2187분</span><b>540,000원</b></div><div><span>고등 주1회 2551분</span><b>630,000원</b></div><div><span>고등 주4회 3644분</span><b>900,000원</b></div><div><span>고등 주4회 4859분</span><b>1,200,000원</b></div><div><span>고등 주4회 6073분</span><b>1,500,000원</b></div><div><span>고등 주4회 8422분</span><b>2,080,000원</b></div></div><!--/feeList-->
+<p class="small" style="margin-top:18px">본 학원의 수강료 환불은 「학원의 설립·운영 및 과외교습에 관한 법률 시행령」 제18조에 따라 환불 가능합니다.</p>
+</div>
+</section>
+
+<section id="join" class="dark">
+<div class="wrap">
+<p class="k" style="color:#FF6B7D">입학 절차</p>
+<h2 class="h2 disp">상담 신청서부터 작성해 주세요</h2>
+<ol class="steps">
+<li><div class="n">1</div><h3>상담 신청서</h3><p>온라인 신청서를 남기시면 연락드려 입학테스트를 잡습니다.</p></li>
+<li><div class="n">2</div><h3>입학테스트</h3><p>반별로 준비된 테스트를 봅니다(학기별 구분).</p></li>
+<li><div class="n">3</div><h3>결과 상담</h3><p>결과를 확인하고 전화나 방문으로 상담합니다.</p></li>
+<li><div class="n">4</div><h3>반 배정 · 등록</h3><p>테스트 결과에 맞는 반에 배정됩니다.</p></li>
+</ol>
+<div class="links" style="margin-top:28px"><a class="red" href="https://url.kr/9zy3de" target="_blank" rel="noopener">입학상담 신청서 작성하기</a><a href="tel:053-752-0003" style="color:var(--ink)">전화 053-752-0003</a></div>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">트루매쓰학원 · 대구광역시 수성구 범어로18길 47, 2~4층 · 053-752-0003 · 동부교육지원청 등록 제4817호<br>© 트루매쓰학원</div></footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script src="data.js"></script>
+<script src="page.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
