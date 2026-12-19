@@ -14,7 +14,14 @@ $('.yrs2').addEventListener('click', e => { const b = e.target.closest('button')
 showList('2027');
 
 // 칼럼, FAQ, 교습비
-$('#newsList').innerHTML = T.news.map(n => `<a class="card" href="https://blog.naver.com/truemathplus" target="_blank" rel="noopener" style="text-decoration:none"><div class="bd"><p class="k">${esc(n[0])}</p><h3>${esc(n[1])}</h3><p class="small" style="margin:8px 0 0">${esc(n[2])}</p></div></a>`).join('');
+// 학원 소식: 네이버 블로그 RSS로 자동 갱신되는 news.json (없으면 기본 문구)
+const newsCard = i => `<a class="card" href="${esc(i.link)}" target="_blank" rel="noopener" style="text-decoration:none">${i.img ? `<img src="${esc(i.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}<div class="bd"><p class="k">${esc([i.cat || '블로그', i.date].filter(Boolean).join(' · '))}</p><h3>${esc(i.t)}</h3><p class="small" style="margin:8px 0 0">${esc(i.desc)}</p></div></a>`;
+if (!$('#newsList').querySelector('a')) $('#newsList').innerHTML = T.news.map(n => newsCard({ link: 'https://blog.naver.com/truemathplus', cat: n[0], t: n[1], desc: n[2] })).join('');
+fetch('news.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(d => {
+  const it = d?.items?.slice(0, 6); if (!it?.length) return;
+  $('#newsList').innerHTML = it.map(newsCard).join('');
+  if (T.spots?.news) T.spots.news.list = it.slice(0, 3).map(i => [i.date || '새 글', i.t]);
+}).catch(() => {});
 $('#faqList').innerHTML = T.faq.map(f => `<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
 $('#feeList').innerHTML = T.fee.map(([g, rows]) => `<h3>${g}</h3>` + rows.map(r => `<div><span>${g} ${esc(r[0])}</span><b>${esc(r[1])}원</b></div>`).join('')).join('');
 

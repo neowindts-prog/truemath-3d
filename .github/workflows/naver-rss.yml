@@ -1,0 +1,27 @@
+name: 네이버 블로그 최신 글 가져오기
+on:
+  schedule:
+    - cron: "7 * * * *"   # 매시 7분 (한국시간 기준 매시간)
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: naver-rss
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/naver_rss.py
+      - name: 바뀐 게 있으면 저장
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "truemath-bot"
+            git config user.email "noreply@truemath.kr"
+            git add news.json index.html
+            git commit -m "블로그 최신 글 반영"
+            git push
+            gh api -X POST repos/${{ github.repository }}/pages/builds || true
+          fi
