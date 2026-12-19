@@ -537,8 +537,8 @@ function addTag(label, pos, where, onClick, cls = '') {
   $('#labels').appendChild(b); tags.push({ b, pos, where });
 }
 for (const n of [2, 3, 4]) addTag(`${n}층 ${floorNames[n]}`, new THREE.Vector3(-10.5, floorY(n) + FH / 2, FRONT), 'out', () => goFloor(n), 'fl');
-addTag('학원 소식', new THREE.Vector3(11.25, 11.1, 3.8), 'out', () => window.TMsheet?.('news'));
-addTag('실적 보기', new THREE.Vector3(bx + BW / 2 - .6, byTop - BHt - .1, FRONT + .4), 'out', bannerClick);
+addTag('학원 소식', new THREE.Vector3(11.25, 11.1, 3.8), 'out', () => openSpot('news'));
+addTag('실적 보기', new THREE.Vector3(bx + BW / 2 - .6, byTop - BHt - .1, FRONT + .4), 'out', bannerClick, 'still');
 for (const n of [2, 3, 4]) {
   const R = ROOMS[n]; R.hits = [];
   for (const [key, label, x, y, z] of R.spots) {
@@ -592,7 +592,10 @@ async function goOut() {
   setUI(); await fade(0);
   fly(HOME[0], HOME[1], 1.2, () => { busy = false; }); if (reduce) busy = false;
 }
-function openSpot(key) { window.TMsheet?.(key); }
+function openSpot(key) {
+  if (key === 'news') { window.TMsheetClose?.(); document.getElementById('news')?.scrollIntoView({ behavior: 'smooth' }); return; }
+  window.TMsheet?.(key);
+}
 
 // 현수막 애니메이션 → 실적 팝업
 let wave = 0;
