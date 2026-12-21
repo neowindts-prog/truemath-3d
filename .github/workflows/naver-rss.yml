@@ -13,7 +13,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/naver_rss.py
-      - run: python3 scripts/blog_visitors.py || true
       - name: 바뀐 게 있으면 저장
         env:
           GH_TOKEN: ${{ github.token }}
