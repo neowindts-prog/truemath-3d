@@ -286,7 +286,7 @@ function winRow(x0, x1, y, z, n, h = 1.4, parent = OUT) {
   [[26, -24, 34], [44, -32, 40], [-34, -40, 30], [6, -40, 38]].forEach(([x, z, h]) => box(16, h, 6, aptM, x, h / 2, z, R));
 }
 // SNS 바닥 타일 (주차장 옆으로 이어진 보도)
-function openLink(url) { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); }
+function openLink(url) { window.gtag?.('event', 'sns_click', { url }); const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); }
 const SNS = [
   ['blog', '네이버 블로그', 'https://blog.naver.com/truemathplus', (c, s) => { c.fillStyle = '#03C75A'; c.beginPath(); c.roundRect(0, 0, s, s, 52); c.fill(); text(c, 'blog', s / 2, s / 2 + 4, 92, '#fff', '"Noto Sans KR",sans-serif'); }],
   ['band', '네이버 밴드', 'https://band.us/@truemath', (c, s) => { c.fillStyle = '#06C755'; c.beginPath(); c.roundRect(0, 0, s, s, 52); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 22; c.beginPath(); c.moveTo(s * .38, s * .2); c.lineTo(s * .38, s * .72); c.stroke(); c.beginPath(); c.arc(s * .52, s * .6, s * .15, 0, 7); c.stroke(); }],
