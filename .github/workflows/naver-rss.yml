@@ -13,6 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/naver_rss.py
+      - run: python3 scripts/blog_visitors.py || true
       - name: 바뀐 게 있으면 저장
         env:
           GH_TOKEN: ${{ github.token }}
@@ -20,8 +21,9 @@ jobs:
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "truemath-bot"
             git config user.email "noreply@truemath.kr"
-            git add news.json index.html
-            git commit -m "블로그 최신 글 반영"
+            if git diff --quiet news.json index.html; then SITE=0; else SITE=1; fi
+            git add news.json index.html stats
+            git commit -m "블로그 최신 글·방문자 수 반영"
             git push
-            gh api -X POST repos/${{ github.repository }}/pages/builds || true
+            if [ "$SITE" = 1 ]; then gh api -X POST repos/${{ github.repository }}/pages/builds || true; fi
           fi
