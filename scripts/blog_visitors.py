@@ -1,36 +1,36 @@
-"""네이버 블로그 공개 방문자 수(위젯과 같은 값)를 매일 모아 stats/blog_visitors.csv에 쌓음"""
-import csv, os, re, urllib.request
+"""네이버 블로그 공개 방문자 정보(오늘·전체 방문자, 이웃 수)를 매시간 읽어 stats/blog_visitors.csv에 하루 1줄로 쌓음 (원장 승인 12/21)
+주간 방문자 = 이번 주 마지막 날 전체 방문자 - 지난주 마지막 날 전체 방문자"""
+import csv, json, os, re, urllib.request
+from datetime import datetime, timedelta, timezone
 
 BLOG = "truemathplus"
-URLS = [f"https://blog.naver.com/NVisitorgp4Ajax.naver?blogId={BLOG}",
-        f"https://blog.naver.com/NVisitorgp4Ajax.nhn?blogId={BLOG}"]
 OUT = "stats/blog_visitors.csv"
+KST = timezone(timedelta(hours=9))
 
-def get(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Referer": f"https://blog.naver.com/{BLOG}"})
+def get(url, ref):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)", "Referer": ref, "Accept": "application/json, text/plain, */*"})
     with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read().decode("utf-8", "replace")
+        return r.status, r.read().decode("utf-8", "replace")
 
-rows = {}
-for u in URLS:
-    try:
-        t = get(u)
-    except Exception as e:
-        print("실패", u, e); continue
-    for d, c in re.findall(r'id="(\d{8})"\s+cnt="(\d+)"', t):
-        rows[d] = int(c)
-    if rows: break
-    print("형식 확인 필요:", t[:300])
+info, t = {}, ""
+try:
+    st, t = get(f"https://m.blog.naver.com/rego/BlogInfo.naver?blogId={BLOG}", f"https://m.blog.naver.com/{BLOG}")
+    r = json.loads(t[t.find("{"):]).get("result", {})
+    info = {"today": r.get("dayVisitorCount"), "total": r.get("totalVisitorCount"), "neighbors": r.get("subscriberCount")}
+    print("BlogInfo", st, info)
+except Exception as e:
+    print("BlogInfo 실패:", e, t[:300])
 
-if not rows:
+if info.get("today") is None:
     raise SystemExit("방문자 수를 못 읽음")
-old = {}
+today = datetime.now(KST).strftime("%Y-%m-%d")
+rows = {}
 if os.path.exists(OUT):
     with open(OUT, encoding="utf-8") as f:
-        old = {r["date"]: int(r["visitors"]) for r in csv.DictReader(f)}
-old.update(rows)  # 최근 값으로 덮어씀(오늘 값은 계속 늘어남)
+        rows = {r["date"]: r for r in csv.DictReader(f)}
+rows[today] = {"date": today, "today": info.get("today", ""), "total": info.get("total", ""), "neighbors": info.get("neighbors", "")}
 os.makedirs("stats", exist_ok=True)
 with open(OUT, "w", encoding="utf-8", newline="") as f:
-    w = csv.writer(f); w.writerow(["date", "visitors"])
-    for d in sorted(old): w.writerow([d, old[d]])
-print("저장:", sorted(rows.items())[-5:])
+    w = csv.DictWriter(f, fieldnames=["date", "today", "total", "neighbors"]); w.writeheader()
+    for d in sorted(rows): w.writerow(rows[d])
+print("저장:", rows[today])
