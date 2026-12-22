@@ -192,10 +192,11 @@ const banT = ctex(900, 1110, (g, w, h) => {
   g.fillStyle = '#FFFFFF'; g.fillRect(70, 560, w - 140, 370);
   text(g, '서울대학교 2명 합격', w / 2, 622, 68, '#6E1230');
   text(g, '우O원(남산고) 서울대·고려대  |  이O혁(대구고) 서울대·KAIST', w / 2, 690, 27, '#1C1C1C', NS);
-  text(g, '김O욱(경신고) 경북대 모바일공학과 논술전형', w / 2, 738, 30, '#1C1C1C', NS);
-  g.fillStyle = '#E8DDE0'; g.fillRect(140, 785, w - 280, 3);
-  text(g, '2020~2026 의·치·한·약·수 매년 합격', w / 2, 840, 38, '#1C1C1C', NS);
-  text(g, '서울대 · 연세대 · 고려대 · KAIST', w / 2, 892, 34, '#555', NS);
+  text(g, '김O준(경북고) 고려대 정치외교학과', w / 2, 734, 30, '#1C1C1C', NS);
+  text(g, '김O욱(경신고) 경북대 모바일공학과 논술전형', w / 2, 776, 30, '#1C1C1C', NS);
+  g.fillStyle = '#E8DDE0'; g.fillRect(140, 808, w - 280, 3);
+  text(g, '2020~2026 의·치·한·약·수 매년 합격', w / 2, 856, 36, '#1C1C1C', NS);
+  text(g, '서울대 · 연세대 · 고려대 · KAIST', w / 2, 902, 32, '#555', NS);
   text(g, '구멍없이 꼼꼼한 수학학원 트루매쓰', w / 2, 1010, 44, '#F6D98A');
 });
 const banner = plane(BW, BHt, new THREE.MeshStandardMaterial({ map: banT, roughness: .9, side: THREE.DoubleSide }), 0, -BHt / 2, 0, BAN);
